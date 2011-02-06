@@ -44,9 +44,7 @@ Built into Goliath is a _latency_ plugin. _Latency_ logs out some information on
 Then, inside your API server you would have:
 ```ruby
       class MyServer < Goliath::API
-        def plugin
-          load Goliath::Plugin::Latency
-        end
+        plugin Goliath::Plugin::Latency
       end
 ```
 ## Ganglia Example
@@ -97,9 +95,7 @@ You can see in this example that `run` takes two parameters, `port` and `units`.
 We'd use the plugin as follows:
 ```ruby
       class MyAPI < Goliath::API
-        def plugin
-          load Goliath::Plugin::Ganglia, 8000, 'events'
-        end
+        plugin Goliath::Plugin::Ganglia, 8000, 'events'
 
         def response(env)
           env.status[:ganglia][:responses] += 1

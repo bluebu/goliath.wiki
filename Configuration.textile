@@ -2,9 +2,9 @@ h2. Configuration
 
 Goliath provides a simple mechanism to share and load common configuration between different environments and even different web-services. To get started, simply create a @config@ directory and provide a ruby configuration file with the same name as your API:
 
-      |- echo.rb
+<pre><code>      |- echo.rb
       |- config/
-        |- echo.rb
+        |- echo.rb</code></pre>
 
 The config files themselves are Ruby code that will be evaluated when the server is starting. During this process, @config@ and @options@ variables are accessible from within your config file. Anything stored in the @config@ will be available to all subsequent requests: shared connections, shared variables, and so on. The @options@ hash represents the command line options provided to the API at startup.
 

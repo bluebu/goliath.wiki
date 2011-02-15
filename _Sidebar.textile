@@ -1,5 +1,5 @@
-* "Beyond 'Hello World': middleware & validations":
-* "Asynchronous processing: HTTP, MySQL, etc":
-* "Building a streaming API with Goliath":
+* "Beyond 'Hello World': middleware & validations":https://github.com/postrank-labs/goliath/wiki/Middleware
+* "Asynchronous processing: HTTP, MySQL, etc":https://github.com/postrank-labs/goliath/wiki/Async-Processing
+* "Building a streaming API with Goliath":https://github.com/postrank-labs/goliath/wiki/Streaming
 * "Goliath configuration":https://github.com/postrank-labs/goliath/wiki/Configuration
 * "Goliath plugins":https://github.com/postrank-labs/goliath/wiki/Plugins

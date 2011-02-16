@@ -1,0 +1,32 @@
+h2. Streaming
+
+Need to provide a *firehose* of updates to your clients? Goliath can efficiently stream the data to your clients:
+
+```ruby
+require 'goliath'
+
+class Stream < Goliath::API
+  def response(env)
+    i = 0
+    pt = EM.add_periodic_timer(1) do
+      env.stream_send("#{i} ")
+      i += 1
+    end
+
+    EM.add_timer(10) do
+      pt.cancel
+
+      env.stream_send("!! BOOM !!\n")
+      env.stream_close
+    end
+
+    [200, {}, Goliath::Response::STREAMING]
+  end
+end
+```
+
+In the example above, when the client connects, the server will return a 200 code and a special @Goliath::Response::STREAMING@ response which will indicate to the server that it should not invoke any body post-processing after it sends the response headers.
+
+Once the response header is sent, the connection is kept open and your callbacks have direct access to the underlying connection via the @env.stream_send@ function. In the example above, we setup a periodic 1 second timer, which emits a counter, and a second timer (10 s) which closes the connection.
+
+Hence, when the client connects, it will see the response headers, and then receive 10 messages (1 through 10), followed by a "!! Boom !!". Of course, instead of sending individual integers, you can stream JSON, XML, or any other format your application requires.

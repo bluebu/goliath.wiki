@@ -1,5 +1,7 @@
-* "Middleware & validations":https://github.com/postrank-labs/goliath/wiki/Middleware
-* "Asynchronous HTTP, MySQL, etc":https://github.com/postrank-labs/goliath/wiki/Async-Processing
-* "Building a streaming API with Goliath":https://github.com/postrank-labs/goliath/wiki/Streaming
-* "Goliath configuration":https://github.com/postrank-labs/goliath/wiki/Configuration
-* "Goliath plugins":https://github.com/postrank-labs/goliath/wiki/Plugins
+* "Middleware":https://github.com/postrank-labs/goliath/wiki/Middleware
+* "Configuration":https://github.com/postrank-labs/goliath/wiki/Configuration
+* "Plugins":https://github.com/postrank-labs/goliath/wiki/Plugins
+
+
+* "Asynchronous HTTP, MySQL, etc":https://github.com/postrank-labs/goliath/wiki/Asynchronous-Processing
+* "Streaming with Goliath":https://github.com/postrank-labs/goliath/wiki/Streaming

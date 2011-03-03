@@ -1,6 +1,6 @@
 h2. Asynchronous Processing
 
-Every incoming request in Goliath is wrapped into a Ruby Fiber, which allows us to "pause and resume any request":http://www.igvita.com/2010/03/22/untangling-evented-code-with-ruby-fibers/ without requiring any additional callbacks. Compared to other asynchronous frameworks, this is a huge win since it allows us to write more readable, and more maintainable code.
+Every incoming request in Goliath is wrapped into a Ruby Fiber, which allows us to "pause and resume any request":http://www.igvita.com/2010/03/22/untangling-evented-code-with-ruby-fibers/ without requiring any additional callbacks. Compared to other asynchronous frameworks, this is a huge win since it allows us to write more readable and more maintainable code.
 
 h3. Asynchronous Drivers
 
@@ -63,4 +63,4 @@ h3. Multi-requests, Iterators, etc
 
 As you get into more complicated examples where you may need to dispatch multiple parallel requests, iterate over a set of resources, or maintain a connection pool within Goliath, you'll find "em-synchrony":https://github.com/igrigorik/em-synchrony to be your best friend, as it ships with many of these primitives. Check its repo for examples of all of the above.
 
-Most importantly, remember that your Goliath server should not use any threads to parellelize work, or block for a long time on any resources - everything should be done in an asynchronous fashion!
+Most importantly, remember that your Goliath server should not use any threads to parallelize work, or block for a long time on any resources - everything should be done in an asynchronous fashion!

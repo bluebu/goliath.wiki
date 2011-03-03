@@ -1,5 +1,37 @@
 h2. Streaming
 
+h3. Request streaming
+
+To handle cases where a large POST body must be processed (ex: file upload), or if you want to run some validation on the supplied request headers prior to processing the rest of the request, you can define @on_headers(env, headers)@ and @on_body(env, chunk)@ methods within your API which will invoked when the headers are first parsed, or as new data arrives to the server.
+
+```ruby
+require 'goliath'
+
+class Stream < Goliath::API
+  def on_headers(env, headers)
+    env.logger.info 'received headers: ' + headers.inspect
+    env['async-headers'] = headers
+  end
+
+  def on_body(env, data)
+    env.logger.info 'received data: ' + data
+    (env['async-body'] ||= '') << data
+  end
+
+  def on_close(env)
+    env.logger.info 'closing connection'
+  end
+
+  def response(env)
+    [200, {}, {body: env['async-body'], head: env['async-headers']}]
+  end
+end
+```
+
+When the @on_body@ callback is defined within the API, the data is streamed to the application and must be processed immediately (in example above, we store it and echo it back) - @response(env)@ is invoked when all the data arrives and HTTP request is complete, but @params@ won't contain the body (we want to avoid buffering large files within the server). It is up to you to define the desired behavior: you can either process the data in chunks, or you can stream the data and process it at the end of the request.
+
+h3. Response streaming
+
 Need to provide a *firehose* of updates to your clients? Goliath can efficiently stream the data to your clients:
 
 ```ruby

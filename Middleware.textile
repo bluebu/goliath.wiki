@@ -1,6 +1,6 @@
 h2. Middleware
 
-Within Goliath, all request processing is synchronous, and all response processing is asynchronous. This means that any **request** oriented Rack middleware will work out of the box (ex: pre-processing headers, etc). However, because all **response** processing is asynchronous, any middleware which modifies or relies on the response will have to be modified to support the asynchronous pattern.
+Within Goliath, all request and response processing can be done in fully asynchronous fashion. Hence, you will have to use Rack middleware that is *async-aware*.
 
 h2. Using Rack Middleware in Goliath
 

@@ -14,3 +14,19 @@ RSpec.configure do |c|
   }
 end
 ````
+
+Mocking a database adpater:
+
+``` ruby
+describe MyAPI do
+  def mock_mysql
+    @api_server.config['mysql'] = mock('mysql').as_null_object
+  end
+
+  it "my" do
+    with_api(MyAPI) do
+      mock_mysql
+    end
+  end
+```
+end

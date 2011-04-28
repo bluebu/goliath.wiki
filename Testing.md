@@ -28,5 +28,5 @@ describe MyAPI do
       mock_mysql
     end
   end
-```
 end
+```

@@ -31,3 +31,9 @@ describe MyAPI do
   end
 end
 ```
+
+Testing a sub-route. A sub-route inherits its parent's middleware, so you can't test it in isolation if you need the parent middleware behavior.
+
+``` ruby
+with_api(Parent, :path => '/sub') do ...
+```

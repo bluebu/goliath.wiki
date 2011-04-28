@@ -33,7 +33,7 @@ A common use case for all web-services is to accept some number of query or POST
 ```ruby
 class Echo < Goliath::API
 
-  use Goliath::Rack::ValidationError    # catch and render validation errors
+  use Goliath::Rack::ValidationError    # required by other 2 to catch and render validation errors
 
   use Goliath::Rack::Validation::RequestMethod, %w(GET)           # allow GET requests only
   use Goliath::Rack::Validation::RequiredParam, {:key => 'echo'}  # must provide ?echo= query or body param

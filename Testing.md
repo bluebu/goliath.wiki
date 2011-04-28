@@ -6,18 +6,18 @@ You may need to bump this gem to the latest version:
 
 Use the goliath testing helpers:
 
-```` ruby
+``` ruby
 require 'goliath/test_helper'
 RSpec.configure do |c| 
   c.include Goliath::TestHelper, :example_group => {
     :file_path => /spec\/integration/
   }
 end
-````
+```
 
 Mocking a database adpater:
 
-```` ruby
+``` ruby
 describe MyAPI do
   def mock_mysql
     @api_server.config['mysql'] = mock('mysql').as_null_object
@@ -29,4 +29,4 @@ describe MyAPI do
     end
   end
 end
-````
+```

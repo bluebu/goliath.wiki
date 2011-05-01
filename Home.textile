@@ -11,4 +11,6 @@ You interface with goliath by writing one of the following three:
 
 Goliath comes with built-in support for [[Configuration]] and [[Testing]].
 
+The timeline of events leading to a response can be hard to puzzle out. Help complete these notes on Goliath server's [[Timeline]].
+
 See the [[Server]] page for information on running Goliath.

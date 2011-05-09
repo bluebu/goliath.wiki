@@ -52,7 +52,7 @@ class Stream < Goliath::API
       env.stream_close
     end
 
-    streaming_response(200, {})
+    [200, {}, Goliath::Response::STREAMING]
   end
 end
 ```

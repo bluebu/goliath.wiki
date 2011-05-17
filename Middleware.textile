@@ -7,12 +7,13 @@ h2. Using Rack Middleware in Goliath
 Goliath ships with a number of common middleware files, which you can load into your application through the familiar Rack builder interface: @use MiddlewareClass, options@. Let's take a look at a simple example:
 
 ```ruby
-class Echo < Goliath::API
-  use Goliath::Rack::Params             # parse & merge query and body parameters
-  use Goliath::Rack::DefaultMimeType    # cleanup accepted media types
-  use Goliath::Rack::Formatters::JSON   # JSON output formatter
-  use Goliath::Rack::Render             # auto-negotiate response format
-  use Goliath::Rack::Heartbeat          # respond to /status with 200, OK (monitoring, etc)
+class Echo < Goliath::API 
+  use ::Rack::Reloader, 0 if Goliath.dev?   # reload code on every request in dev environment
+  use Goliath::Rack::Params                 # parse & merge query and body parameters
+  use Goliath::Rack::DefaultMimeType        # cleanup accepted media types
+  use Goliath::Rack::Formatters::JSON       # JSON output formatter
+  use Goliath::Rack::Render                 # auto-negotiate response format
+  use Goliath::Rack::Heartbeat              # respond to /status with 200, OK (monitoring, etc)
 
   def response(env)
     [200, {}, {response: params['echo']}]

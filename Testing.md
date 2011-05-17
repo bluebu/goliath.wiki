@@ -20,13 +20,13 @@ Mocking a database adpater:
 
 ``` ruby
 describe MyAPI do
-  def mock_mysql
-    @api_server.config['mysql'] = mock('mysql').as_null_object
+  def mock_mysql api
+    api.config['mysql'] = mock('mysql').as_null_object
   end
 
   it "my" do
-    with_api(MyAPI) do
-      mock_mysql
+    with_api(MyAPI) do |a|
+      mock_mysql a
     end
   end
 end

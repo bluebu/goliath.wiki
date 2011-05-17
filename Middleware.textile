@@ -8,7 +8,6 @@ Goliath ships with a number of common middleware files, which you can load into 
 
 ```ruby
 class Echo < Goliath::API 
-  use ::Rack::Reloader, 0 if Goliath.dev?   # reload code on every request in dev environment
   use Goliath::Rack::Params                 # parse & merge query and body parameters
   use Goliath::Rack::DefaultMimeType        # cleanup accepted media types
   use Goliath::Rack::Formatters::JSON       # JSON output formatter

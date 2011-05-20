@@ -20,7 +20,9 @@ class Echo < Goliath::API
 end
 ```
 
-Above, we are loading the @Rack::Reloader@ plugin in our development environment, which will reload the code on each request to help us avoid having to start and stop the API after each edit. Then, we initialize @Params@ middleware which will parse the body and query-string params, and so on. Finally, in our response we return a Ruby hash, which is then converted by our formatter middleware (JSON) into a well-formed JSON response.
+Above we initialize @Params@ middleware which will parse the body and query-string params, and so on. Finally, in our response we return a Ruby hash, which is then converted by our formatter middleware (JSON) into a well-formed JSON response.
+
+From version 0.9.1, the @Rack::Reloader@ plugin is automatically loaded in the development environment, which will reload the code on each request to help us avoid having to start and stop the API after each edit.
 
 h2. Validations
 

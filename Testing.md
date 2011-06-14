@@ -22,6 +22,7 @@ Mocking a database adpater:
 describe MyAPI do
   def mock_mysql api
     api.config['mysql'] = mock('mysql').as_null_object
+    EM.stop 
   end
 
   it "my" do

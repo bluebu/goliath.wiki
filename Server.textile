@@ -19,6 +19,6 @@ Note that the default environment could be set in your code using the @Goliath.e
 
 Here is an example of how to start a production Goliath API daemonized and on port 92010. If not set, the default goliath pid and log files will be used.
 
-<pre><code>$ ruby awesome_api.rb -e production -p 92010 -d</code></pre>
+<pre><code>$ ruby awesome_api.rb -e prod -p 92010 -d</code></pre>
 
 The server will automatically load the API matching the file name. If your api file is named *awesome_api.rb*, the server will expect that you have an @AwesomeApi@ class inheriting from @Goliath::API@.

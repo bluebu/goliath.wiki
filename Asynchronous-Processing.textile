@@ -36,7 +36,7 @@ Using our example from "configuration":Configuration where we created a shared d
 require 'mysql2/em_fiber'
 
 config['db'] = EM::Synchrony::ConnectionPool.new(:size => 20) do
-    ::Mysql2::EM::Fiber::Client.new(:hostname => 'localhost', :username => 'test',
+    ::Mysql2::EM::Fiber::Client.new(:host => 'localhost', :username => 'test',
                                     :password => 'password', :socket => nil,
                                     :database => 'echo_db',
                                     :reconnect => true)

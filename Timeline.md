@@ -1,4 +1,9 @@
-## Timeline of events in a Goliath Server
+# Timeline of events in a Goliath Server
+
+## Lifecycle of a request
+![timeline of events in a request](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=CnVzZXIgICAgICAAAQUgLS0-IHJlYWN0b3I6IEdFVCAvZm9vCmFjdGl2YXRlABMICgAcBwAtCj4gcmVxdWVzdDogaW5jb21pbmchCgAuCgBcBwAdBwpub3RlIG92ZXIALggsIHJlcV9jYgogIG1ha2UgYXN5bmNfY2IgdG8gCiAgcmV0dXJuIHJlc3VsdAplbmQgbm90ZQoAbAcAegxtdzogQGFwcC5jYWxsAG8SbXcAcQttdywgbXcAcAZyZXBsYWMAbwoKICB3LyBvd24gcHJvYwBpCm13AIIiDACBdAVlbmRwb2ludABcHQAdCACBcAsAMAgsIHJlc3BvbnNlX2ZpYmVyCiAgY3JlAIJoBgAJD3cvIGFjY2VzcyB0byBlbnYAggEKAH0IAIM6DgBLDDogAFkFLnJlc3VtAB4TAIM3C0FzeW5jUgCBDgcKZGUAgzkOAIFCCQAJEACDVggAgwQTAIRKCWRvbmUAhCgWAIEeDnlvdXIgdHVybgoKCgphbHQAghsJAIFABgCERxMAgjYNCgCCRQ4AVg06AIMpCS4AgnEIADYZCgCFHg0AggoHICAuLi5kbwogIHN0dWZmLi4uAIUJCgAdEgCDVAsAhVYKAAcMAIVECwCBXAcAhwELbmV0d29yazogZXh0AIJWCwAaDwCHKQsAg18GeWllbGQAhiQFYWx0AIE3DgCHOwYgICguLi5vdGhlcgCGWwYAhzgFcyAKICBoYXBwZW4uLi4pAIFMCwCBAQYAiBEWT1MgdGVsbHMAiDEIAIEgDCBpcwCDbwUsAIc9B2luZyBbAIdCBl0KAINsHWNiOgCCLgwuc3VjY2VlZAA0CgCDahljYgCDdQpjYgCEUhAAhXoOAIEDCgCFPBIAgywKAIRuFACDfxoAhBEGCiAgd2l0aACHWAUAhBcMIACFEwoAhWUbAIlrB1tzdCxoLGJvZHkAgQcaAIVYFACJUgU6AIo-CQCKCQUocyxoLGIpCgoAiW8FAIk2Dm13OiBwcAAaCACJUhMASgdbAD8FAIIbEm13AEIVAItPBgBxFwCLbAYAij4NdXNlcjogc2VuZABiCCB0bwARBQCFQgoAh0UVAI0qBwCHZw8AiGgFAIM_GQCIIwcAhgQYbGlmZSAKICBnb2VzIG8AhgEP&s=napkin)
+
+## Complete from reactor start onwards
 
 ### Starting the Reactor
 
@@ -41,15 +46,15 @@ Timeline:
 1. `parse_header`: calls `@env[ASYNC_HEADERS]` if it exists
 2. `parse`: accumulates body. calls `@env[ASYNC_BODY]` (if it exists) on each chunk.
 3. `process`: calls `post_process` on the results of `@app.call(@env)`
-4. `post_process`: 
-
+4. `post_process`: stores the response in a callback, invoked when the client is ready to consume the data.
 
 ### Within Goliath::Api.call
 
 1.  new fiber created and launched.
-2.  response(env) called 
 
+### Within Goliath::Api.call's fiber
+
+2.  response(env) called.
   * a normal response is sent up the `ASYNC_CALLBACK` chain.
   * a streaming response invokes the `STREAM_START` callback chain. Your API class is responsible for calling `stream_send` and eventually `stream_close`. Note that these **bypass the ASYNC_CALLBACK chain**.
   * if an error occurs, it is caught, turned into a `validation_error`, and sent up the `ASYNC_CALLBACK` chain.
-

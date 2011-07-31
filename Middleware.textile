@@ -48,30 +48,15 @@ h2. Writing your own middleware
 
 Unlike other Rack powered app servers, Goliath creates a single instance of the middleware chain at startup, and reuses it for all incoming requests. Since everything is asynchronous, you can have multiple requests using the middleware chain at the same time. If your middleware tries to store any instance or class level variables they'll end up getting stomped all over by the next request. Everything that you need to store needs to be stored in local variables.
 
-Hence to make your custom middleware work with Goliath, you will have to (a) handle the asynchronous response case, and (b) make sure that the middleware is safe to reuse between multiple requests. As an example, let's look at a simple JSON formatter middleware:
+Hence to make your custom middleware work with Goliath, you will have to (a) handle the asynchronous response case, and (b) make sure that the middleware is safe to reuse between multiple requests. The `Goliath::Rack::AsyncMiddleware` helper does this for you. As an example, let's look at a simple JSON formatter middleware:
 
 ```ruby
 require 'yajl'
 
 module Goliath
   module Rack
-
     module Formatters
-
       class JSON
-        def initialize(app)
-          @app = app
-        end
-
-        def call(env)
-          async_cb = env['async.callback']
-          env['async.callback'] = Proc.new do |status, headers, body|
-            async_cb.call(post_process(status, headers, body))
-          end
-
-          status, headers, body = @app.call(env)
-          post_process(status, headers, body)
-        end
 
         def post_process(status, headers, body)
           if json_response?(headers)
@@ -89,6 +74,68 @@ module Goliath
 end
 ```
 
-Within @call(env)@ we store the previous @async.callback@ into @async_cb@  and redefine it to be our own - this way, when the asynchronous response is done, Goliath can *"unwind"* the request by walking up the callback chain.
+Whoa! Where'd @call()@ go? It's handled by @AsyncMiddleware@. If you want to do any pre-processing, just override the @call()@ method, and invoke @super@ as the last line:
 
-However, you will notice that we execute the @post_process@ method in the default return case. If the validations fail later in the middleware chain before your classes @response(env)@ method is executed the response will come back up through the chain normally and be returned.
+```ruby
+        def call(env)
+          aq = get_awesomeness_quotient(Time.now)
+          super(env, aq)
+        end
+
+        def post_process(status, headers, body, aq)
+          new_body = make_totally_awesome(body, aq)
+          [status, headers, new_body]
+        end
+```
+
+The extra args (in this case, the awesomeness quotient) are passed to @post_process@ by the AsyncMiddleware. That's one way to work around the ban on instance variables; the other is to use SimpleAroundware (see docs).
+
+Let's dive deeper. @AsyncMiddleware@ does the following:
+
+```ruby
+module Goliath
+  module Rack
+    module AsyncMiddleware
+      include Goliath::Rack::Validator
+
+      def call(env, *args)
+
+        hook_into_callback_chain(env, *args)
+
+        downstream_resp = @app.call(env)
+
+        if final_response?(downstream_resp)
+          status, headers, body = downstream_resp
+          post_process(env, status, headers, body, *args)
+        else
+          return Goliath::Connection::AsyncResponse
+        end
+      end
+
+      # Put a callback block in the middle of the async_callback chain:
+      # * save the old callback chain;
+      # * have the downstream callback send results to our proc...
+      # * which fires old callback chain when it completes
+      def hook_into_callback_chain(env, *args)
+        async_callback = env['async.callback']
+
+        # The response from the downstream app is sent to post_process
+        # and then directly up the callback chain
+        downstream_callback = Proc.new do |status, headers, body|
+          new_resp = safely(env){ post_process(env, status, headers, body, *args) }
+          async_callback.call(new_resp)
+        end
+
+        env['async.callback'] = downstream_callback
+      end
+    end
+  end
+end
+```
+
+The most important magic happens in hook_into_callback_chain, invoked by @call(env)@. It
+* stores the previous @async.callback@ into local variable @async_callback@
+* prepares a new callback: the new callback invokes @post_process@ (turning any of its errors into 404, 500, etc) and then sends the result to the upstream @async_callback@ we were given.
+* Finally, it redefines the terminal @async.callback@ to be our own - this way, when the asynchronous response is done, Goliath can *"unwind"* the request by walking up the callback chain.
+
+However, you will notice that AsyncMiddleware also executes the @post_process@ method in the default return case. If the next middleware is something like the @heartbeat@ middleware (returns 200 'OK' if the path is '/status'), or if validations fail later in the middleware chain, the response will come back up through the chain directly; your endpoint's @response(env)@ method will not be executed, and the callback chain will never be triggered.

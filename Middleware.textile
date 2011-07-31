@@ -57,6 +57,7 @@ module Goliath
   module Rack
     module Formatters
       class JSON
+        include Goliath::Rack::AsyncMiddleware
 
         def post_process(status, headers, body)
           if json_response?(headers)

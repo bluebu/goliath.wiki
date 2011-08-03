@@ -1,6 +1,6 @@
 h2. Sample HAProxy config
 
-A simple, sample HAProxy config file for routing incoming requests to multiple goliath app servers: several app servers per API, and multiple API's on the same, or multiple machines. For more details on the Haproxy syntax, please read the [configuration documentation](http://haproxy.1wt.eu/download/1.4/doc/configuration.txt). Otherwise, the config file should be self-explanatory:
+A simple, sample HAProxy config file for routing incoming requests to multiple goliath app servers: several app servers per API, and multiple API's on the same, or multiple machines. For more details on the Haproxy syntax, please read the "configuration documentation":http://haproxy.1wt.eu/download/1.4/doc/configuration.txt. Otherwise, the config file should be self-explanatory:
 
 ```ruby
 global

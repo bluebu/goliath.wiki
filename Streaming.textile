@@ -93,4 +93,4 @@ class ChunkedStreaming < Goliath::API
 end
 ```
 
-Goliath automatically adds the necessary Transfer Encoding headers and Byte size delimiters to your data stream, allowing the recipient to consume chunks of data in only one connection.
+Goliath automatically adds the necessary Transfer Encoding headers and Byte size delimiters to the data stream, allowing the recipient to properly identify data chunks and handle them accordingly.

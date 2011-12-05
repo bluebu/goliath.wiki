@@ -44,7 +44,7 @@ end
 You can specify a path for storage of log output by passing the path to the desired logfile, relative to the application root, as follows:
 
 ``` ruby
-with_api(Parent, {:log_file => 'path/to_log.log') do
+with_api(Parent, {:log_file => 'path/to_log.log'}) do
   post_request(:path => '/sub') do ...
 end
 ```

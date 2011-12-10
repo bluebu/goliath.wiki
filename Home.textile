@@ -5,7 +5,7 @@ You interface with goliath by writing one of the following three:
 ** How to perform [[Asynchronous-Processing]] of HTTP, MySQL and more.
 ** HTTP [[Streaming]] endpoints
 
-* [[Middleware]]s *decorate the response* with before, around or after actions (eg validating an API key, logging a call, wrapping a JSON-P callback). They follow the familiar Rack middleware paradigm of initialize and call (returning @[status,headers,body]@). PLEASE NOTE however an important difference in how you delegate down the chain -- the "Writing your own middleware":Middleware section explains more, and see the "middleware examples":https://github.com/postrank-labs/goliath/tree/master/lib/goliath/rack
+* [[Middleware]]s *decorate the response* with before, around or after actions (eg validating an API key, logging a call, wrapping a JSON-P callback). They follow the familiar Rack middleware paradigm of initialize and call (returning @[status,headers,body]@). PLEASE NOTE however an important difference in how you delegate down the chain -- the "Writing your own middleware":https://github.com/postrank-labs/goliath/wiki/Middleware section explains more, and see the "middleware examples":https://github.com/postrank-labs/goliath/tree/master/lib/goliath/rack
 
 * [[Plugins]] add code that *share the reactor* but are *outside the response flow* of any particular HTTP request. For example, you might use an EventMachine periodic time to send a heartbeat log message or metrics to your graphite server. For an example that periodically records the reactor latency, see the "plugin examples":https://github.com/postrank-labs/goliath/tree/master/lib/goliath/plugins
 

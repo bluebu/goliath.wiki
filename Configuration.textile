@@ -11,13 +11,13 @@ The config files themselves are Ruby code that will be evaluated when the server
 As an example, in our @echo.rb@ configuration file we could initialize a pool of asynchronous MySQL connections:
 
 ```ruby
-require 'mysql2/em_fiber'
+require 'em-synchrony/mysql2'
 
 config['db'] = EM::Synchrony::ConnectionPool.new(:size => 20) do
-    ::Mysql2::EM::Fiber::Client.new(:hostname => 'localhost', :username => 'test',
-                                    :password => 'password', :socket => nil,
-                                    :database => 'echo_db',
-                                    :reconnect => true)
+    ::Mysql2::EM::Client.new(:hostname => 'localhost', :username => 'test',
+                             :password => 'password', :socket => nil,
+                             :database => 'echo_db',
+                             :reconnect => true)
 end
 ```
 

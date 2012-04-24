@@ -1,10 +1,10 @@
 see the spec/integration directory which contains tests for the example applications
 
 You probably want to bump these gems to the github versions:
-
-    gem 'em-http-request', :git => 'https://github.com/igrigorik/em-http-request.git'
-    gem 'goliath',         :git => 'https://github.com/postrank-labs/goliath.git'
-
+```ruby
+gem 'em-http-request', :git => 'https://github.com/igrigorik/em-http-request.git'
+gem 'goliath',         :git => 'https://github.com/postrank-labs/goliath.git'
+```
 Use the goliath testing helpers:
 
 ``` ruby

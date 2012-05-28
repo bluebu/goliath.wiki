@@ -29,7 +29,14 @@ ret = db.query("SELECT COUNT(1) FROM some_table")
 
 h2. Environments
 
-You can customize your configuration based on the type of environment (specified with @-e env-name@ on the command line):
+The running environment can be set in a number of ways.  In order of increasing precedence:
+
+# Default (@:development@)
+# @RACK_ENV@
+# @-e/--environment NAME@ flag from the command line
+# Explicit call to @Goliath#env=@
+
+You can customize your configuration based on the type of environment:
 
 ```ruby
 hostname = nil

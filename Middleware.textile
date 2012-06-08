@@ -59,7 +59,7 @@ module Goliath
       class JSON
         include Goliath::Rack::AsyncMiddleware
 
-        def post_process(status, headers, body)
+        def post_process(env, status, headers, body)
           if json_response?(headers)
             body = Yajl::Encoder.encode(body, :pretty => true, :indent => "\t")
           end
@@ -83,7 +83,7 @@ Whoa! Where'd @call()@ go? It's handled by @AsyncMiddleware@. If you want to do 
           super(env, aq)
         end
 
-        def post_process(status, headers, body, aq)
+        def post_process(env, status, headers, body, aq)
           new_body = make_totally_awesome(body, aq)
           [status, headers, new_body]
         end

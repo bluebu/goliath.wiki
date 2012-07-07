@@ -7,6 +7,7 @@ Server options:
     -e, --environment NAME           Set the execution environment (prod, dev or test) (default: development)
     -a, --address HOST               Bind to HOST address (default: 0.0.0.0)
     -p, --port PORT                  Use PORT (default: 9000)
+    -S, --socket FILE                Bind to unix domain socket
     -l, --log FILE                   Log to file (default: off)
     -s, --stdout                     Log to stdout (default: false)
     -P, --pid FILE                   Pid file (default: off)

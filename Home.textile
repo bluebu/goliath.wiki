@@ -1,6 +1,6 @@
 You interface with goliath by writing one of the following three:
 
-* Goliath::API classes define the *endpoint of a route*. Each must be named for its file (eg. foo_muncher.rb must define FooMuncher < Goliath::API), and must define a @response@ method. You need at least one of these per project, and can "assemble multiple endpoints":https://github.com/postrank-labs/goliath/blob/master/examples/rack_routes.rb using rack routes. 
+* Goliath::API classes define the *endpoint of a route*. Each must be named for its file (eg. foo_muncher.rb must define FooMuncher < Goliath::API), and must define a @response@ method. If you need to route to multiple endpoints the recommended way is to run one goliath process for each endpoint and handle the routing upstream (via apache, nginx, haproxy etc).
 ** See the code for many "examples.":https://github.com/postrank-labs/goliath/tree/master/examples
 ** How to perform [[Asynchronous-Processing]] of HTTP, MySQL and more.
 ** HTTP [[Streaming]] endpoints
